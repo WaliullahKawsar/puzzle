@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  text-align: center;
+  padding: 20px;
+  color: #333;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 2em;
+  color: #222;
+}
+
+/* === Controls Section === */
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.controls label {
+  background-color: #f3f3f3;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.controls label:hover {
+  background-color: #eaeaea;
+}
+
+.controls input[type="file"],
+.controls select {
+  margin-left: 10px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: none;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* === Game Layout === */
+.game-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+/* === Puzzle Board === */
+#board {
+  display: grid;
+  gap: 4px;
+  margin: auto;
+}
+
+/* Set fixed board sizes for PC depending on tiles */
+#board[data-size='3'] {
+  width: 300px;
+  height: 300px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+#board[data-size='4'] {
+  width: 400px;
+  height: 400px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+#board[data-size='5'] {
+  width: 500px;
+  height: 500px;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.tile,
+.empty {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 6px;
+  transition: transform 0.15s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.tile:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.empty {
+  background-color: #e0e0e0;
+  border: 2px dashed #ccc;
+  box-shadow: none;
+}
+
+/* === Side Info Panel === */
+.info-panel {
+  text-align: center;
+  max-width: 220px;
+}
+
+.reference-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+#message {
+  margin-top: 10px;
+  font-weight: bold;
+  color: green;
+}
+
+/* === Responsive Mobile Tweaks === */
+@media (max-width: 600px) {
+  .game-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #board[data-size='3'] {
+    width: 270px;
+    height: 270px;
+  }
+
+  #board[data-size='4'] {
+    width: 320px;
+    height: 320px;
+  }
+
+  #board[data-size='5'] {
+    width: 360px;
+    height: 360px;
+  }
+
+  .reference-img {
+    max-width: 80%;
+  }
+}

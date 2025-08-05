@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Image Puzzle Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+  <h1>SOLVE THE IMAGE </h1>
+
+  <div class="controls">
+    <label>Change the background:
+      <input type="file" id="imageInput" accept="image/*" />
+    </label>
+
+    <label> board Size:
+      <select id="boardSize">
+        <option value="3">3 x 3</option>
+        <option value="4">4 x 4</option>
+        <option value="5">5 x 5</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="game-container">
+    <div id="board"></div>
+    <div class="info-panel">
+      <p>📷 Reference</p>
+      <img src="images/puzzle.jpg" alt="Reference" class="reference-img" id="referenceImg" />
+      <p>📊 Moves: <span id="moveCounter">0</span></p>
+      <p>⏱ Time: <span id="timer">0</span>s</p>
+      <button onclick="shuffleTiles()">🔀 Shuffle</button>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <audio id="clickSound" src="sounds/click.wav"></audio>
+  <audio id="winSound" src="sounds/win.wav"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
